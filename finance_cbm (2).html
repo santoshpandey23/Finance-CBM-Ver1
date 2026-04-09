@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Component Business Model — AgriScience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* IBM Carbon Neutrals */
+  --c100:#161616; --c90:#262626; --c80:#393939; --c70:#525252;
+  --c60:#6f6f6f; --c50:#8d8d8d; --c40:#a8a8a8; --c30:#c6c6c6;
+  --c20:#e0e0e0; --c10:#f4f4f4; --white:#ffffff;
+  /* IBM Blues */
+  --blue70:#003a8c; --blue60:#0043ce; --blue50:#0f62fe;
+  --blue40:#4589ff; --blue30:#78a9ff; --blue20:#a6c8ff; --blue10:#edf5ff;
+  /* IBM Teals */
+  --teal70:#004144; --teal60:#005d5d; --teal50:#007d79; --teal40:#08bdba; --teal10:#d9fbfb;
+  /* IBM Greens */
+  --green60:#198038; --green50:#24a148; --green10:#defbe6;
+  /* IBM Purples */
+  --purple70:#491d8b; --purple60:#6929c4; --purple50:#8a3ffc; --purple40:#a56eff; --purple10:#f6f2ff;
+  /* IBM Reds */
+  --red60:#da1e28; --red10:#fff1f1;
+  /* IBM Yellow / Orange */
+  --yellow30:#f1c21b; --orange50:#eb6200;
+
+  /* AI levels */
+  --ai-h:var(--blue60); --ai-h-bg:var(--blue10); --ai-h-bd:var(--blue30); --ai-h-txt:var(--blue70);
+  --ai-m:var(--teal50); --ai-m-bg:var(--teal10); --ai-m-bd:var(--teal40); --ai-m-txt:var(--teal70);
+  --ai-l:var(--c60);   --ai-l-bg:var(--c10);    --ai-l-bd:var(--c30);    --ai-l-txt:var(--c70);
+
+  /* Band rows */
+  --s-col:var(--blue60); --s-bg:#f0f5ff; --s-bd:var(--blue30); --s-lbl:#dbeafe;
+  --t-col:var(--purple60); --t-bg:#faf5ff; --t-bd:var(--purple40); --t-lbl:#ede9fe;
+  --o-col:var(--green60); --o-bg:#f0fdf4; --o-bd:var(--green50); --o-lbl:#dcfce7;
+
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --radius:2px;
+  --fn-col-w:160px;
+  --row-lbl-w:42px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:13px}
+body{font-family:var(--font);background:#f8f9fb;color:var(--c100);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* ═══════════════ APP HEADER ═══════════════ */
+.app-header{
+  background:var(--c100);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:50px;flex-shrink:0;
+  border-bottom:3px solid var(--blue60);
+}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.ibm-wordmark{
+  font-family:var(--mono);font-size:13px;font-weight:600;
+  letter-spacing:3px;color:var(--white);
+  background:var(--blue60);padding:4px 10px;border-radius:2px;
+  text-transform:uppercase;
+}
+.hdr-divider{width:1px;height:24px;background:var(--c70)}
+.hdr-title{color:var(--white);font-size:14px;font-weight:600;letter-spacing:-.2px}
+.hdr-subtitle{color:var(--c50);font-size:10px;margin-top:1px;font-weight:400;letter-spacing:.3px}
+.hdr-right{display:flex;gap:8px;align-items:center}
+
+/* ═══════════════ TOOLBAR ═══════════════ */
+.toolbar{
+  height:42px;background:var(--white);
+  border-bottom:1px solid var(--c20);
+  display:flex;align-items:center;padding:0 16px;gap:16px;
+  flex-shrink:0;
+}
+.tg{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tsep{width:1px;height:18px;background:var(--c20);flex-shrink:0}
+.tlbl{font-size:9px;font-weight:700;color:var(--c50);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+
+.chip{
+  padding:3px 11px;border-radius:10px;border:1px solid var(--c20);
+  font:600 10px/1 var(--font);cursor:pointer;background:var(--white);
+  color:var(--c60);transition:all .12s;white-space:nowrap;letter-spacing:.2px;
+}
+.chip:hover{border-color:var(--c50);color:var(--c100)}
+.chip.on-all{background:var(--c100);color:var(--white);border-color:var(--c100)}
+.chip.on-h{background:var(--blue60);color:var(--white);border-color:var(--blue60)}
+.chip.on-m{background:var(--teal50);color:var(--white);border-color:var(--teal50)}
+.chip.on-l{background:var(--c60);color:var(--white);border-color:var(--c60)}
+.chip.on-grp{background:var(--c100);color:var(--white);border-color:var(--c100)}
+
+.legend{display:flex;align-items:center;gap:12px;margin-left:auto}
+.leg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--c60);flex-shrink:0}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ═══════════════ BUTTONS ═══════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 14px;border:1px solid transparent;border-radius:var(--radius);
+  font:600 11px/1 var(--font);cursor:pointer;transition:all .12s;
+  white-space:nowrap;letter-spacing:.2px;
+}
+.btn-primary{background:var(--blue60);color:var(--white);border-color:var(--blue60)}
+.btn-primary:hover{background:var(--blue50)}
+.btn-ghost{background:transparent;color:var(--c30);border-color:var(--c70)}
+.btn-ghost:hover{background:var(--c90);color:var(--white)}
+.btn-outline{background:transparent;color:var(--c70);border-color:var(--c30)}
+.btn-outline:hover{background:var(--c10);color:var(--c100);border-color:var(--c50)}
+.btn-danger{background:transparent;color:var(--red60);border-color:var(--red60)}
+.btn-danger:hover{background:var(--red10)}
+.btn-xs{padding:3px 8px;font-size:10px}
+.btn-sm{padding:5px 12px;font-size:11px}
+
+/* ═══════════════ BODY & SCROLL ═══════════════ */
+.app-body{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.cbm-scroll{flex:1;overflow:auto;padding:16px}
+
+/* ═══════════════ CBM GRID (flipped: bands=rows, fns=cols) ═══════════════ */
+.cbm-wrap{
+  display:inline-block; /* shrinks to content width */
+  min-width:100%;
+  border:1px solid var(--c20);
+  border-radius:3px;
+  overflow:hidden;
+  background:var(--white);
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+
+.cbm-table{
+  display:grid;
+  /* row-lbl | fn-cols (dynamic) */
+  /* rows: fn-header, band-S, band-T, band-O, add-fn-row */
+}
+
+/* Top-left corner spacer */
+.corner{
+  background:var(--c100);
+  border-right:2px solid var(--c80);
+  border-bottom:2px solid var(--c80);
+  padding:10px 10px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  position:sticky;left:0;z-index:10;
+}
+.corner-label{
+  font:700 8px/1.2 var(--mono);color:var(--c50);
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+
+/* Function column header */
+.fn-hdr{
+  background:var(--c100);
+  border-right:1px solid var(--c80);
+  border-bottom:2px solid var(--c80);
+  padding:10px 10px 8px;
+  display:flex;flex-direction:column;gap:4px;
+  min-width:var(--fn-col-w);
+}
+.fn-hdr:hover .fn-hdr-actions{opacity:1}
+.fn-hdr-name{
+  font-size:11px;font-weight:700;color:var(--white);
+  line-height:1.25;cursor:pointer;
+}
+.fn-hdr-name:hover{color:var(--blue30)}
+.fn-hdr-fte{
+  font:700 18px/1 var(--mono);color:var(--blue40);
+  margin-top:2px;
+}
+.fn-hdr-fte-lbl{font-size:8px;color:var(--c60);letter-spacing:.5px;text-transform:uppercase}
+.fn-hdr-badge{
+  display:inline-block;padding:2px 6px;border-radius:8px;
+  font:700 8px/1.4 var(--font);letter-spacing:.4px;text-transform:uppercase;
+  margin-top:2px;
+}
+.bco{background:rgba(69,137,255,.25);color:var(--blue30)}
+.bbf{background:rgba(36,161,72,.2);color:#86efac}
+.bgss{background:rgba(165,110,255,.2);color:var(--purple40)}
+
+/* S/T/O mini bar in fn header */
+.fn-bar{height:3px;border-radius:2px;display:flex;gap:1px;overflow:hidden;margin-top:4px}
+.bar-s{background:var(--blue40)}.bar-t{background:var(--purple40)}.bar-o{background:var(--green50)}
+.fn-pct-row{display:flex;gap:5px;margin-top:2px}
+.fn-pct{font:700 8px/1 var(--mono);}
+.fn-pct.s{color:var(--blue40)}.fn-pct.t{color:var(--purple40)}.fn-pct.o{color:#86efac}
+
+.fn-hdr-actions{opacity:0;transition:opacity .15s;display:flex;gap:3px;margin-top:4px}
+
+/* Band row label */
+.band-lbl{
+  position:sticky;left:0;z-index:8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 4px;
+  border-right:2px solid;
+  min-width:var(--row-lbl-w);
+  gap:6px;
+}
+.band-lbl.s{background:var(--s-lbl);border-right-color:var(--s-col)}
+.band-lbl.t{background:var(--t-lbl);border-right-color:var(--t-col)}
+.band-lbl.o{background:var(--o-lbl);border-right-color:var(--o-col)}
+
+.band-lbl-text{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  font:700 10px/1 var(--font);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.band-lbl.s .band-lbl-text{color:var(--s-col)}
+.band-lbl.t .band-lbl-text{color:var(--t-col)}
+.band-lbl.o .band-lbl-text{color:var(--o-col)}
+
+.band-lbl-desc{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  font-size:8px;color:var(--c60);white-space:nowrap;
+  line-height:1;
+}
+
+/* CBM cells */
+.cbm-cell{
+  border-right:1px solid var(--c20);
+  border-bottom:1px solid var(--c20);
+  padding:6px;
+  min-width:var(--fn-col-w);
+  min-height:100px;
+  display:flex;flex-direction:column;gap:4px;
+  vertical-align:top;
+}
+.cbm-cell.s{background:var(--s-bg)}
+.cbm-cell.t{background:var(--t-bg)}
+.cbm-cell.o{background:var(--o-bg)}
+.cbm-cell:hover .add-comp-btn{opacity:1}
+
+/* add-component button */
+.add-comp-btn{
+  opacity:0;transition:opacity .15s;
+  border:1px dashed var(--c30);border-radius:var(--radius);
+  padding:4px 6px;font:600 9px var(--font);color:var(--c60);
+  cursor:pointer;background:transparent;margin-top:2px;
+  display:flex;align-items:center;gap:3px;
+}
+.add-comp-btn:hover,.add-comp-btn:focus{
+  border-color:var(--blue60);color:var(--blue60);background:var(--blue10);opacity:1;
+}
+
+/* Component card */
+.comp{
+  border-radius:var(--radius);border:1px solid;
+  padding:5px 7px 5px;cursor:default;
+  position:relative;
+  transition:transform .12s,box-shadow .12s,opacity .15s;
+}
+.comp:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.comp.h{background:var(--ai-h-bg);border-color:var(--ai-h-bd)}
+.comp.m{background:var(--ai-m-bg);border-color:var(--ai-m-bd)}
+.comp.l{background:var(--ai-l-bg);border-color:var(--ai-l-bd)}
+.comp.dim{opacity:.18;pointer-events:none}
+
+.comp-top{display:flex;align-items:flex-start;gap:4px;margin-bottom:3px}
+.comp-indicator{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.comp.h .comp-indicator{background:var(--ai-h)}
+.comp.m .comp-indicator{background:var(--ai-m)}
+.comp.l .comp-indicator{background:var(--c50)}
+
+.comp-name{font-size:10px;font-weight:600;line-height:1.3;flex:1}
+.comp.h .comp-name{color:var(--ai-h-txt)}
+.comp.m .comp-name{color:var(--ai-m-txt)}
+.comp.l .comp-name{color:var(--ai-l-txt)}
+
+.comp-foot{display:flex;align-items:center;justify-content:space-between}
+.comp-pct{font:700 12px/1 var(--mono);letter-spacing:-.5px}
+.comp.h .comp-pct{color:var(--ai-h)}
+.comp.m .comp-pct{color:var(--ai-m)}
+.comp.l .comp-pct{color:var(--c50)}
+.comp-pct-lbl{font-size:7px;color:var(--c60);text-transform:uppercase;letter-spacing:.3px}
+
+/* card action buttons */
+.comp-actions{
+  position:absolute;top:3px;right:3px;
+  display:none;gap:2px;
+}
+.comp:hover .comp-actions{display:flex}
+.ca{
+  width:16px;height:16px;border:none;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;cursor:pointer;background:rgba(255,255,255,.9);
+  line-height:1;
+}
+.ca-e{color:var(--c80)}.ca-e:hover{background:var(--c20)}
+.ca-d{color:var(--red60)}.ca-d:hover{background:var(--red10)}
+
+/* Add function column header */
+.fn-hdr-add{
+  background:var(--c90);
+  border-right:1px solid var(--c80);
+  border-bottom:2px solid var(--c80);
+  padding:10px;
+  display:flex;align-items:center;justify-content:center;
+  min-width:100px;
+}
+/* Add fn cells */
+.add-fn-cell{
+  background:var(--c10);
+  border-right:1px dashed var(--c30);
+  border-bottom:1px dashed var(--c30);
+  display:flex;align-items:center;justify-content:center;
+  min-width:100px;
+  min-height:100px;
+}
+
+/* ═══════════════ STATUS BAR ═══════════════ */
+.statusbar{
+  height:26px;background:var(--white);border-top:1px solid var(--c20);
+  display:flex;align-items:center;padding:0 16px;gap:20px;
+  font-size:10px;color:var(--c60);flex-shrink:0;
+}
+.sb-item strong{color:var(--c100);font-weight:700}
+.sb-item.h{color:var(--blue60)}.sb-item.m{color:var(--teal50)}
+
+/* ═══════════════ TOOLTIP ═══════════════ */
+.tt{
+  display:none;position:fixed;
+  background:var(--c90);color:var(--white);
+  border-radius:3px;padding:12px 15px;
+  font-size:11px;max-width:300px;z-index:9900;
+  pointer-events:none;line-height:1.5;
+  box-shadow:0 8px 32px rgba(0,0,0,.35);
+  border-left:3px solid var(--blue60);
+}
+.tt.on{display:block}
+.tt.m-border{border-left-color:var(--teal50)}
+.tt.l-border{border-left-color:var(--c50)}
+.tt-title{font-weight:700;font-size:12px;margin-bottom:6px;color:var(--white);line-height:1.3}
+.tt-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:2px}
+.tt-k{color:var(--c40);font-size:10px}.tt-v{font-weight:600;color:var(--white);font-size:10px}
+.tt-desc{font-size:10px;color:var(--c30);line-height:1.5;margin-top:8px;border-top:1px solid var(--c70);padding-top:8px}
+.tt-badge{
+  display:inline-block;padding:2px 8px;border-radius:8px;
+  font-size:9px;font-weight:700;margin-top:6px;letter-spacing:.4px;text-transform:uppercase;
+}
+.tt-h{background:var(--blue60);color:white}
+.tt-m{background:var(--teal50);color:white}
+.tt-l{background:var(--c60);color:white}
+
+/* ═══════════════ MODALS ═══════════════ */
+.overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:3000;align-items:center;justify-content:center;
+}
+.overlay.on{display:flex}
+.modal{
+  background:var(--white);border-radius:3px;
+  width:480px;max-width:95vw;max-height:92vh;overflow-y:auto;
+  box-shadow:0 16px 48px rgba(0,0,0,.3);
+}
+.modal-hd{
+  background:var(--c100);padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:3px solid var(--blue60);
+  position:sticky;top:0;z-index:1;
+}
+.modal-title{color:var(--white);font-size:13px;font-weight:700;letter-spacing:.2px}
+.modal-x{
+  background:none;border:none;color:var(--c50);
+  font-size:20px;cursor:pointer;padding:0;line-height:1;width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;border-radius:2px;
+}
+.modal-x:hover{color:var(--white);background:var(--c80)}
+.modal-body{padding:18px}
+.modal-footer{
+  padding:12px 18px;border-top:1px solid var(--c20);
+  display:flex;gap:8px;justify-content:flex-end;
+  background:var(--c10);
+}
+
+.fg{margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+.flbl{display:block;font-size:11px;font-weight:700;color:var(--c80);margin-bottom:4px;letter-spacing:.2px}
+.flbl-hint{font-weight:400;color:var(--c60);font-size:10px}
+.finp,.fsel,.ftxt{
+  width:100%;padding:7px 10px;border:1px solid var(--c30);
+  border-radius:var(--radius);font:13px var(--font);color:var(--c100);
+  background:var(--white);outline:none;
+  transition:border-color .1s,box-shadow .1s;
+}
+.finp:focus,.fsel:focus,.ftxt:focus{
+  border-color:var(--blue60);
+  box-shadow:0 0 0 2px rgba(15,98,254,.15);
+}
+.finp[readonly]{background:var(--c10);color:var(--c60);cursor:default}
+.finp::placeholder,.ftxt::placeholder{color:var(--c40)}
+.ftxt{min-height:80px;resize:vertical;line-height:1.5}
+
+/* AI selector */
+.ai-opts{display:flex;gap:8px}
+.ai-opt{
+  flex:1;padding:9px 6px;border:2px solid var(--c20);border-radius:3px;
+  text-align:center;cursor:pointer;
+  transition:all .15s;line-height:1.4;
+  font:700 11px var(--font);color:var(--c60);
+}
+.ai-opt span{font:400 9px var(--font);display:block;margin-top:3px;letter-spacing:.2px}
+.ai-opt:hover{border-color:var(--c50)}
+.ai-opt.sel-h{border-color:var(--ai-h);background:var(--ai-h-bg);color:var(--ai-h)}
+.ai-opt.sel-m{border-color:var(--ai-m);background:var(--ai-m-bg);color:var(--ai-m)}
+.ai-opt.sel-l{border-color:var(--c50);background:var(--ai-l-bg);color:var(--c70)}
+
+/* Budget bar */
+.pct-bar-wrap{height:5px;background:var(--c20);border-radius:3px;overflow:hidden;margin:5px 0 3px}
+.pct-bar-fill{height:100%;border-radius:3px;transition:width .2s,background .2s;width:0%}
+
+/* Validation message */
+.valmsg{font-size:11px;padding:7px 11px;border-radius:var(--radius);margin-top:8px;display:none}
+.valmsg.err{background:var(--red10);color:var(--red60);border-left:3px solid var(--red60)}
+.valmsg.ok{background:var(--green10);color:var(--green60);border-left:3px solid var(--green50)}
+
+.fhint{font-size:10px;color:var(--c60);margin-top:3px;line-height:1.4}
+
+/* grid layout helper */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+
+<!-- Tooltip -->
+<div class="tt" id="tt"></div>
+
+<!-- App Header -->
+<header class="app-header">
+  <div class="hdr-left">
+    <span class="ibm-wordmark">IBM CBM</span>
+    <div class="hdr-divider"></div>
+    <div>
+      <div class="hdr-title">Finance Component Business Model</div>
+      <div class="hdr-subtitle">Baseline &nbsp;|&nbsp; 1,671.7 FTE · $198mm</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <button class="btn btn-ghost btn-sm" onclick="doExport()">⬇ Export JSON</button>
+    <button class="btn btn-ghost btn-sm" onclick="doImport()">⬆ Import JSON</button>
+    <button class="btn btn-primary btn-sm" onclick="openFnModal(null)">+ Add Function</button>
+  </div>
+</header>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="tg">
+    <span class="tlbl">AI Potential</span>
+    <button class="chip on-all" id="f-all" onclick="setAIFilter('all')">All</button>
+    <button class="chip" id="f-h" onclick="setAIFilter('h')">● High</button>
+    <button class="chip" id="f-m" onclick="setAIFilter('m')">● Medium</button>
+    <button class="chip" id="f-l" onclick="setAIFilter('l')">● Low</button>
+  </div>
+  <div class="tsep"></div>
+  <div class="tg">
+    <span class="tlbl">Group</span>
+    <button class="chip on-grp" id="g-all" onclick="setGrpFilter('all')">All</button>
+    <button class="chip" id="g-CO" onclick="setGrpFilter('CO')">CO / Corp</button>
+    <button class="chip" id="g-BF" onclick="setGrpFilter('BF')">Business Facing</button>
+    <button class="chip" id="g-GSS" onclick="setGrpFilter('GSS')">GSS</button>
+  </div>
+  <div class="tsep"></div>
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--blue60)"></div>High AI (≥85)</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--teal50)"></div>Medium (70–84)</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--c40)"></div>Low (&lt;70)</div>
+  </div>
+</div>
+
+<!-- Main body -->
+<div class="app-body">
+  <div class="cbm-scroll">
+    <div class="cbm-wrap">
+      <div class="cbm-table" id="grid"></div>
+    </div>
+  </div>
+  <div class="statusbar" id="sb">—</div>
+</div>
+
+<!-- ══ Component Modal ══ -->
+<div class="overlay" id="cm-overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <span class="modal-title" id="cm-title">Add Component</span>
+      <button class="modal-x" onclick="closeModal('cm-overlay')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cm-fid">
+      <input type="hidden" id="cm-band">
+      <input type="hidden" id="cm-cid">
+
+      <div class="fg">
+        <label class="flbl">Component Name <span class="flbl-hint">(APQC L3 activity)</span></label>
+        <input class="finp" id="cm-name" type="text" placeholder="e.g. Journal Entry Processing">
+      </div>
+      <div class="fg">
+        <label class="flbl">FTE % of Function Total</label>
+        <input class="finp" id="cm-pct" type="number" min="1" max="100" placeholder="e.g. 25" oninput="updPctHint()">
+        <div class="pct-bar-wrap"><div class="pct-bar-fill" id="pct-bar"></div></div>
+        <div class="fhint" id="cm-hint">—</div>
+      </div>
+      <div class="fg">
+        <label class="flbl">AI Potential</label>
+        <div class="ai-opts">
+          <div class="ai-opt" id="ao-h" onclick="selAI('h')">🔵 High<span>Score ≥ 85</span></div>
+          <div class="ai-opt" id="ao-m" onclick="selAI('m')">🟢 Medium<span>Score 70–84</span></div>
+          <div class="ai-opt" id="ao-l" onclick="selAI('l')">⚪ Low<span>Score &lt; 70</span></div>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="flbl">AI Use Case Description <span class="flbl-hint">(tooltip)</span></label>
+        <textarea class="ftxt" id="cm-uc" placeholder="Describe the AI use case, expected FTE savings, cost savings…"></textarea>
+      </div>
+      <div class="valmsg" id="cm-val"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('cm-overlay')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveComp()">Save Component</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Function Modal ══ -->
+<div class="overlay" id="fm-overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <span class="modal-title" id="fm-title">Add Finance Function</span>
+      <button class="modal-x" onclick="closeModal('fm-overlay')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="fm-fid">
+      <div class="fg">
+        <label class="flbl">Function Name</label>
+        <input class="finp" id="fm-name" type="text" placeholder="e.g. Record to Report">
+      </div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="flbl">Total FTE</label>
+          <input class="finp" id="fm-fte" type="number" min="0.1" step="0.1" placeholder="e.g. 270">
+        </div>
+        <div class="fg">
+          <label class="flbl">Group</label>
+          <select class="fsel" id="fm-grp">
+            <option value="CO">CO / Corporate Finance</option>
+            <option value="BF">Business Facing Finance</option>
+            <option value="GSS">GSS – Finance Operations</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="flbl">Role-Type Split <span class="flbl-hint">(Operational = 100 – S – T)</span></label>
+        <div class="three-col">
+          <div>
+            <label class="flbl" style="color:var(--s-col);font-size:10px">Strategic %</label>
+            <input class="finp" id="fm-s" type="number" min="0" max="100" step="0.1" placeholder="e.g. 20" oninput="syncO()">
+          </div>
+          <div>
+            <label class="flbl" style="color:var(--t-col);font-size:10px">Tactical %</label>
+            <input class="finp" id="fm-t" type="number" min="0" max="100" step="0.1" placeholder="e.g. 45" oninput="syncO()">
+          </div>
+          <div>
+            <label class="flbl" style="color:var(--o-col);font-size:10px">Operational %</label>
+            <input class="finp" id="fm-o" type="number" readonly placeholder="auto">
+          </div>
+        </div>
+      </div>
+      <div class="valmsg" id="fm-val"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('fm-overlay')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFn()">Save Function</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden file input for import -->
+<input type="file" id="imp-file" accept=".json" style="display:none" onchange="handleImport(event)">
+
+<script>
+'use strict';
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+const ST = { aiF:'all', grpF:'all', selAI:'h', fns:[] };
+
+// ════════════════════════════════════
+// SEED DATA
+// ════════════════════════════════════
+const SEED = [
+  { id:'fn1', name:'Financial & Mgmt Reporting', fte:34, grp:'CO', s:11.6, t:31, o:57.5,
+    comps:{
+      s:[{id:'c001',name:'Reporting Strategy & Policy',pct:12,ai:'m',uc:'AI-driven policy gap analysis & reporting framework design. Medium — governance requires human oversight.'},
+         {id:'c002',name:'Mgmt Information Framework',pct:12,ai:'m',uc:'Automated KPI framework benchmarking using AI peer comparison. Saves analyst time in design cycles.'}],
+      t:[{id:'c003',name:'Consolidation & Group Reporting',pct:22,ai:'h',uc:'Real-Time IC Reconciliation Platform — AI auto-matches intercompany transactions globally. Score 85. 3–8 FTE saved.'},
+         {id:'c004',name:'Variance Analysis & Commentary',pct:16,ai:'h',uc:'Automated Variance & Root Cause Commentary (NLG) — board-ready narrative from data. Score 87. $400K–$1.5M.'}],
+      o:[{id:'c005',name:'Financial Statement Production',pct:18,ai:'h',uc:'Intelligent Close Orchestration — AI manages close checklist, predicts bottlenecks, auto-posts journals. Score 92.'},
+         {id:'c006',name:'Regulatory & Statutory Reporting',pct:12,ai:'m',uc:'Automated statutory pack production with jurisdiction-specific template-filling and audit trail.'},
+         {id:'c007',name:'Data Quality & Reconciliation',pct:8,ai:'h',uc:'AI-Powered Balance Sheet Reconciliation — automated matching, exception-only human review. Score 91. 4–10 FTE.'}]
+    }
+  },
+  { id:'fn2', name:'Procedures & Control', fte:3, grp:'CO', s:15, t:60, o:25,
+    comps:{
+      s:[{id:'c010',name:'Finance Policy Governance',pct:20,ai:'l',uc:'Policy framework ownership — low AI potential. Human judgment essential for governance decisions.'}],
+      t:[{id:'c011',name:'Internal Control Design & Testing',pct:35,ai:'h',uc:'Continuous Transaction Monitoring — AI monitors all transactions 24/7, flags anomalies instantly. Score 87.'},
+         {id:'c012',name:'Procedures Documentation',pct:25,ai:'m',uc:'AI-assisted procedure documentation and gap analysis. Reduces manual drafting effort by 50%.'}],
+      o:[{id:'c013',name:'Control Execution & Evidence',pct:20,ai:'m',uc:'Automated control evidence collection and audit pack preparation. Score 75.'}]
+    }
+  },
+  { id:'fn3', name:'Strategy Planning', fte:9, grp:'CO', s:40, t:45, o:15,
+    comps:{
+      s:[{id:'c020',name:'Finance Strategy Development',pct:25,ai:'m',uc:'AI Financial Modelling & Scenario Analysis — generative AI builds strategic scenarios. Score 83.'},
+         {id:'c021',name:'M&A & Investment Evaluation',pct:20,ai:'m',uc:'AI Due Diligence Acceleration — reads data rooms, surfaces risks, models synergies. Saves 60% analyst time.'},
+         {id:'c022',name:'Finance Transformation Planning',pct:15,ai:'m',uc:'CFO Natural Language Q&A — strategic intelligence layer for CFO decision support. Score 88.'}],
+      t:[{id:'c023',name:'Strategic Portfolio Governance',pct:25,ai:'l',uc:'Portfolio monitoring — low AI potential. Primarily human judgment and stakeholder management.'},
+         {id:'c024',name:'Business Case Development',pct:20,ai:'m',uc:'AI-assisted business case modelling with Monte Carlo simulation and sensitivity analysis.'}],
+      o:[{id:'c025',name:'Strategic Reporting & Analytics',pct:15,ai:'m',uc:'Automated executive reporting packs with AI narrative and real-time data integration.'}]
+    }
+  },
+  { id:'fn4', name:'Performance Management', fte:7, grp:'CO', s:35, t:50, o:15,
+    comps:{
+      s:[{id:'c030',name:'KPI Framework & Target Setting',pct:35,ai:'m',uc:'AI-powered KPI benchmarking and target calibration using industry datasets and peer comparison.'}],
+      t:[{id:'c031',name:'Performance Reporting & Monitoring',pct:30,ai:'h',uc:'AI Driver-Based Rolling Forecast — continuous forecast refresh, driver tree automation. Score 88.'},
+         {id:'c032',name:'Investment Appraisal & Review',pct:20,ai:'m',uc:'Automated NPV/IRR modelling with AI sensitivity analysis and risk-adjusted return calculation.'}],
+      o:[{id:'c033',name:'Scorecard Production',pct:15,ai:'h',uc:'Automated variance analysis + scorecard generation with NLG commentary. Saves 2–4 FTE.'}]
+    }
+  },
+  { id:'fn5', name:'Annual Planning & Budgeting', fte:15, grp:'CO', s:15, t:55, o:30,
+    comps:{
+      s:[{id:'c040',name:'Budget Strategy & Assumptions',pct:15,ai:'m',uc:'AI macro assumption-setting using external economic data feeds and industry benchmarks.'}],
+      t:[{id:'c041',name:'Budget Cycle Coordination',pct:30,ai:'h',uc:'Integrated Business Planning AI — automated budget cycle orchestration, driver collection, consolidation. Score 87.'},
+         {id:'c042',name:'Budget Review & Challenge',pct:25,ai:'m',uc:'AI-powered budget anomaly detection and cross-functional consistency checking.'}],
+      o:[{id:'c043',name:'Budget Consolidation & Reporting',pct:20,ai:'h',uc:'Automated data collection, template management and consolidation. AI eliminates manual spreadsheet aggregation. 3–5 FTE.'},
+         {id:'c044',name:'Budget Submission & Pack',pct:10,ai:'m',uc:'Automated budget pack production with AI-generated commentary and executive summary.'}]
+    }
+  },
+  { id:'fn6', name:'Group Planning & Productivity', fte:25, grp:'CO', s:20, t:50, o:30,
+    comps:{
+      s:[{id:'c050',name:'Planning COE Strategy',pct:20,ai:'l',uc:'Planning centre of excellence governance — low AI potential. Framework and method ownership.'}],
+      t:[{id:'c051',name:'Productivity Monitoring & Analytics',pct:30,ai:'h',uc:'Process Mining & Inefficiency Detection — AI maps actual process flows, finds automation opportunities. Score 78.'},
+         {id:'c052',name:'Benchmarking & Best Practice',pct:20,ai:'m',uc:'AI-driven external benchmarking and best-practice identification using peer databases.'}],
+      o:[{id:'c053',name:'Planning Data & Systems Support',pct:18,ai:'m',uc:'Automated planning system maintenance and data quality monitoring.'},
+         {id:'c054',name:'Productivity Reporting',pct:12,ai:'m',uc:'Automated productivity KPI reporting with AI trend analysis and NLG commentary.'}]
+    }
+  },
+  { id:'fn7', name:'Tax', fte:120.2, grp:'CO', s:11.2, t:33, o:55.8,
+    comps:{
+      s:[{id:'c060',name:'Tax Strategy & Planning',pct:11,ai:'m',uc:'AI transfer pricing benchmarking and tax-efficient structure modelling. Medium — regulatory judgment required.'}],
+      t:[{id:'c061',name:'Transfer Pricing Governance',pct:18,ai:'h',uc:'Transfer Pricing Policy Automation — AI monitors TP policies, flags BEPS risk, automates documentation. Score 85.'},
+         {id:'c062',name:'Tax Risk & Compliance Monitoring',pct:15,ai:'h',uc:'Global e-Invoicing Compliance & Real-Time Reporting — automated e-invoicing across jurisdictions. Score 88.'}],
+      o:[{id:'c063',name:'Tax Compliance & Filing',pct:28,ai:'h',uc:'Automated VAT/GST Determination & Return Filing — AI reads transactions, calculates liability, files returns. Score 85.'},
+         {id:'c064',name:'Tax Accounting & Provision',pct:16,ai:'m',uc:'Automated tax provision calculation with deferred tax analysis and effective rate modelling.'},
+         {id:'c065',name:'Pillar Two / GMT Reporting',pct:12,ai:'h',uc:'Pillar Two Global Minimum Tax — automated GMT data collection, calculation and filing. Score 85+.'}]
+    }
+  },
+  { id:'fn8', name:'Treasury', fte:48.3, grp:'CO', s:16.7, t:37.6, o:45.7,
+    comps:{
+      s:[{id:'c070',name:'Treasury Strategy & Policy',pct:17,ai:'l',uc:'Treasury strategy and risk appetite setting — low AI potential. Board-level governance decisions.'}],
+      t:[{id:'c071',name:'FX Risk Management',pct:22,ai:'h',uc:'FX Exposure & Hedging AI — automated exposure aggregation, hedge ratio optimisation. Score 88. Agri priority.'},
+         {id:'c072',name:'Debt & Capital Management',pct:16,ai:'m',uc:'AI-driven debt portfolio optimisation and refinancing opportunity identification.'}],
+      o:[{id:'c073',name:'Cash Positioning & Forecasting',pct:25,ai:'h',uc:'Real-Time Global Cash Positioning — AI cash forecast, automated bank reconciliation. Score 87.'},
+         {id:'c074',name:'Treasury Operations & Settlements',pct:20,ai:'h',uc:'Seasonal Liquidity Forecasting [AGRI] — AI models harvest-cycle cash flows, optimises RCF drawdown. Score 88.'}]
+    }
+  },
+  { id:'fn9', name:'Compliance', fte:62, grp:'CO', s:13.5, t:55.6, o:30.8,
+    comps:{
+      s:[{id:'c080',name:'Compliance Framework & Policy',pct:14,ai:'m',uc:'AI regulatory intelligence and CSRD/ESG policy framework automation. Score 78.'}],
+      t:[{id:'c081',name:'Internal Controls Management',pct:25,ai:'h',uc:'Continuous Transaction Monitoring & Anomaly Detection — AI monitors all transactions 24/7. Score 87.'},
+         {id:'c082',name:'SOX / ICFR Compliance',pct:20,ai:'h',uc:'AI Fraud Detection & Investigation Support — ML fraud pattern detection, investigation workbench. Score 88.'},
+         {id:'c083',name:'Risk & Compliance Monitoring',pct:11,ai:'m',uc:'Automated regulatory change monitoring and impact assessment with jurisdiction tracking.'}],
+      o:[{id:'c084',name:'ESG & Carbon Reporting',pct:18,ai:'h',uc:'Automated Carbon Accounting & Scope 1/2/3 Tracking — CSRD/GRI automated data collection. Score 85.'},
+         {id:'c085',name:'Regulatory Filing & Audit Support',pct:12,ai:'m',uc:'AI audit evidence pack preparation and regulatory query response automation.'}]
+    }
+  },
+  { id:'fn10', name:'Business Facing CP/SE', fte:677.2, grp:'BF', s:21.2, t:47.3, o:31.5,
+    comps:{
+      s:[{id:'c090',name:'Commercial Finance Partnering',pct:16,ai:'m',uc:'AI commercial insights and deal economics modelling. Medium — strategic partner role requires human judgment.'},
+         {id:'c091',name:'Customer & Market Profitability',pct:9,ai:'h',uc:'Profitability Analysis AI — automated customer/product/channel P&L with attribution modelling. Score 83.'}],
+      t:[{id:'c092',name:'BU Financial Planning & Forecasting',pct:20,ai:'h',uc:'AI Driver-Based Rolling Forecast at BU level — with commercial driver automation. Score 88.'},
+         {id:'c093',name:'Commercial Reporting & Analytics',pct:15,ai:'h',uc:'Automated management reporting with NLG commentary and real-time dashboard refreshes.'},
+         {id:'c094',name:'Trade Credit Management (TFCM)',pct:12,ai:'h',uc:'Dynamic Credit Risk Assessment — AI credit scoring for distributors & seasonal crop finance customers. Score 87.'}],
+      o:[{id:'c095',name:'Cost Controlling & Local Reporting',pct:13,ai:'m',uc:'Automated cost centre variance reporting with AI root-cause identification.'},
+         {id:'c096',name:'Local Statutory Accounting',pct:9,ai:'m',uc:'AI-assisted local GAAP adjustment and statutory pack production.'},
+         {id:'c097',name:'Channel Finance & Rebate Mgmt',pct:6,ai:'h',uc:'Rebate & Trade Promotion Management — AI tracks channel agreements, auto-calculates accruals. Agri priority. Score 76.'}]
+    }
+  },
+  { id:'fn11', name:'Accounts to Report (A2R)', fte:270, grp:'GSS', s:3.9, t:18.2, o:77.9,
+    comps:{
+      s:[{id:'c100',name:'Accounting Policy & Standards',pct:4,ai:'l',uc:'Accounting policy maintenance — low AI potential. Requires technical accounting expertise and judgement.'}],
+      t:[{id:'c101',name:'Period-End Close Management',pct:10,ai:'h',uc:'Intelligent Close Orchestration — AI manages close calendar, predicts delays, auto-escalates. Score 92.'},
+         {id:'c102',name:'Intercompany Reconciliation',pct:8,ai:'h',uc:'Real-Time Intercompany Reconciliation — AI matches IC transactions globally in real time. Score 85.'}],
+      o:[{id:'c103',name:'Journal Entry Processing',pct:25,ai:'h',uc:'Automated Journal Entry Generation — AI generates recurring/accrual journals, auto-posts. Score 90. 4–10 FTE.'},
+         {id:'c104',name:'Account Reconciliation',pct:25,ai:'h',uc:'AI-Powered Balance Sheet Reconciliation — automated matching, exception-only human review. Score 91.'},
+         {id:'c105',name:'Fixed Asset Accounting',pct:12,ai:'m',uc:'IFRS 16 Lease Accounting Automation and intelligent asset capitalisation. Score 80.'},
+         {id:'c106',name:'Inventory & IC Accounting',pct:16,ai:'h',uc:'AI-driven inventory valuation, intercompany billing and GR/IR clearing automation. Score 82.'}]
+    }
+  },
+  { id:'fn12', name:'Invoice to Pay (I2P)', fte:247, grp:'GSS', s:2.3, t:10.5, o:87.2,
+    comps:{
+      s:[{id:'c110',name:'Procurement Finance Policy',pct:2,ai:'l',uc:'Procurement finance governance — low AI potential. Policy and vendor strategy decisions.'}],
+      t:[{id:'c111',name:'Payment Terms Optimisation',pct:8,ai:'h',uc:'Dynamic Payment Terms & SCF — AI optimises DPO vs discount capture. Score 82. $500K–$2M.'},
+         {id:'c112',name:'Vendor Master Data Governance',pct:6,ai:'m',uc:'AI-Driven Vendor Onboarding & Risk Screening — automated vendor validation and risk scoring. Score 78.'}],
+      o:[{id:'c113',name:'Invoice Ingestion & Processing',pct:30,ai:'h',uc:'Intelligent Invoice Ingestion & Coding — AI captures any-channel invoices, auto-codes GL. Score 92. 4–10 FTE.'},
+         {id:'c114',name:'3-Way Match & Exception Handling',pct:22,ai:'h',uc:'Intelligent 3-Way Match — ML-powered matching with near-match resolution. Score 85.'},
+         {id:'c115',name:'Payment Processing & Execution',pct:18,ai:'h',uc:'Optimised Payment Run & Cash Discount Capture — AI batch optimisation, early-pay discount maximisation. Score 90.'},
+         {id:'c116',name:'T&E Expense Audit',pct:14,ai:'h',uc:'AI-Powered Expense Audit & Policy Enforcement — 100% expense audit vs sampling, anomaly flagging. Score 85.'}]
+    }
+  },
+  { id:'fn13', name:'Order to Cash (O2C)', fte:50, grp:'GSS', s:5, t:15, o:80,
+    comps:{
+      s:[{id:'c120',name:'Credit Policy & Risk Framework',pct:5,ai:'l',uc:'Credit policy setting — low AI potential. Strategic risk appetite decisions.'}],
+      t:[{id:'c121',name:'Credit Risk Management',pct:15,ai:'h',uc:'Dynamic Credit Risk Assessment — AI credit scoring with distributor seasonal risk. Score 87.'}],
+      o:[{id:'c122',name:'Cash Application & Remittance',pct:28,ai:'h',uc:'AI-Powered Cash Application — bank statement AI, ML remittance matching, auto-posting. Score 90.'},
+         {id:'c123',name:'Collections & Dunning',pct:25,ai:'h',uc:'Intelligent Collections Prioritisation — AI scores customers by payment probability, auto-sends reminders. Score 88.'},
+         {id:'c124',name:'Billing & Invoice Generation',pct:18,ai:'h',uc:'Intelligent Automated Billing — AI validates orders, generates compliant invoices, multi-channel delivery. Score 85.'},
+         {id:'c125',name:'Deductions & Dispute Management',pct:9,ai:'m',uc:'AI Deduction Coding & Dispute Resolution — automated classification and supporting docs retrieval. Score 80.'}]
+    }
+  },
+  { id:'fn14', name:'FP&T (Finance Planning & Transactions)', fte:45, grp:'GSS', s:10, t:38.6, o:51.4,
+    comps:{
+      s:[{id:'c130',name:'Planning Governance (SSC)',pct:10,ai:'l',uc:'SSC-level planning governance — low AI potential. Service management and quality oversight.'}],
+      t:[{id:'c131',name:'Management Reporting (SSC)',pct:22,ai:'h',uc:'Automated Management Reporting with AI commentary generation and real-time data pipelines. Score 87.'},
+         {id:'c132',name:'Rolling Forecast Production',pct:20,ai:'h',uc:'AI Driver-Based Rolling Forecast — continuous forecast refresh from system data. Score 88.'}],
+      o:[{id:'c133',name:'Data Collection & Consolidation',pct:28,ai:'h',uc:'Intelligent Close Orchestration — automated data collection, consolidation and quality checks. Score 92.'},
+         {id:'c134',name:'Treasury Operations (SSC)',pct:20,ai:'h',uc:'Cash positioning, bank reconciliation and treasury settlements automation in SSC. Score 87.'}]
+    }
+  },
+  { id:'fn15', name:'Other GSS', fte:69, grp:'GSS', s:5, t:15, o:80,
+    comps:{
+      s:[{id:'c140',name:'GBS Strategy & Governance',pct:5,ai:'l',uc:'GBS governance and service catalogue management — low AI potential.'}],
+      t:[{id:'c141',name:'Finance Helpdesk & Query Resolution',pct:15,ai:'m',uc:'AI-Powered Finance Helpdesk — conversational AI resolves routine queries, routes complex issues. Score 83.'},
+         {id:'c142',name:'Process Mining & Optimisation',pct:10,ai:'m',uc:'Process Mining & Inefficiency Detection — AI maps actual process flows, identifies automation opportunities. Score 78.'}],
+      o:[{id:'c143',name:'Payroll Accruals & HR Finance',pct:28,ai:'m',uc:'Payroll Accrual Automation & GL Integration — automated payroll journal posting and reconciliation. Score 78.'},
+         {id:'c144',name:'Master Data Operations',pct:22,ai:'m',uc:'AI-powered master data quality monitoring and deduplication across customer and vendor masters.'},
+         {id:'c145',name:'General Operational Support',pct:20,ai:'l',uc:'Routine operational support tasks — low AI potential. Catching-all varied work types.'}]
+    }
+  },
+  { id:'fn16', name:'GSS Projects', fte:15, grp:'GSS', s:20, t:50, o:30,
+    comps:{
+      s:[{id:'c150',name:'Transformation Strategy & Design',pct:20,ai:'m',uc:'AI-powered transformation roadmap and business case development for GSS. Score 78.'}],
+      t:[{id:'c151',name:'Programme Governance & Reporting',pct:30,ai:'m',uc:'Automated project status reporting, milestone tracking and risk monitoring.'},
+         {id:'c152',name:'Change Management & Training',pct:20,ai:'m',uc:'AI-driven change impact assessment and personalised training content generation.'}],
+      o:[{id:'c153',name:'Project Delivery & Implementation',pct:20,ai:'h',uc:'AI-assisted test automation, data migration and cutover management. Score 78.'},
+         {id:'c154',name:'Benefits Realisation Tracking',pct:10,ai:'m',uc:'Automated benefits tracking with AI variance analysis vs business case. Score 75.'}]
+    }
+  }
+];
+
+// ════════════════════════════════════
+// BOOT
+// ════════════════════════════════════
+function boot() {
+  const saved = (() => { try { const v = localStorage.getItem('cbm3'); return v ? JSON.parse(v) : null; } catch(e){return null;} })();
+  ST.fns = saved ? saved : JSON.parse(JSON.stringify(SEED));
+  render();
+}
+
+function persist() {
+  try { localStorage.setItem('cbm3', JSON.stringify(ST.fns)); } catch(e) {}
+}
+
+// ════════════════════════════════════
+// RENDER — bands=rows, fns=cols
+// ════════════════════════════════════
+const BANDS = [
+  { id:'s', label:'Strategic',    desc:'Direction · Policy · Planning',          cls:'s' },
+  { id:'t', label:'Tactical',     desc:'Oversight · Monitoring · Governance',    cls:'t' },
+  { id:'o', label:'Operational',  desc:'Execution · Processing · Transactions',  cls:'o' }
+];
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  const visible = ST.fns.filter(f => ST.grpF === 'all' || f.grp === ST.grpF);
+  const colCount = visible.length + 2; // row-lbl + fn-cols + add-col
+
+  // Set grid columns
+  grid.style.gridTemplateColumns = `${getComputedStyle(document.documentElement).getPropertyValue('--row-lbl-w').trim()} repeat(${visible.length}, minmax(150px, 1fr)) 90px`;
+
+  // ── Row 1: Top-left corner + Function column headers ──
+  const corner = document.createElement('div');
+  corner.className = 'corner';
+  corner.innerHTML = `<span class="corner-label">Finance Functions →</span>`;
+  grid.appendChild(corner);
+
+  visible.forEach(fn => grid.appendChild(makeFnHeader(fn)));
+
+  // Add function header cell
+  const addHdr = document.createElement('div');
+  addHdr.className = 'fn-hdr-add';
+  addHdr.innerHTML = `<button class="btn btn-primary btn-xs" onclick="openFnModal(null)" style="writing-mode:initial">+ Add</button>`;
+  grid.appendChild(addHdr);
+
+  // ── Rows 2–4: Band label + cells per function ──
+  BANDS.forEach(band => {
+    // Band label
+    grid.appendChild(makeBandLabel(band));
+
+    // Cells
+    visible.forEach(fn => grid.appendChild(makeCell(fn, band.id, band.cls)));
+
+    // Add-fn empty cell
+    const addCell = document.createElement('div');
+    addCell.className = 'add-fn-cell';
+    grid.appendChild(addCell);
+  });
+
+  updateStatus();
+  persist();
+}
+
+function makeFnHeader(fn) {
+  const bc = fn.grp==='CO'?'bco':fn.grp==='BF'?'bbf':'bgss';
+  const btxt = fn.grp==='CO'?'CO':fn.grp==='BF'?'BF':'GSS';
+  const sw = fn.s||0, tw = fn.t||0, ow = fn.o||(100-sw-tw);
+  const el = document.createElement('div');
+  el.className = 'fn-hdr';
+  el.innerHTML = `
+    <div class="fn-hdr-name" onclick="openFnModal('${fn.id}')" title="Click to edit">${escH(fn.name)}</div>
+    <div>
+      <div class="fn-hdr-fte">${fmt(fn.fte)}</div>
+      <div class="fn-hdr-fte-lbl">Total FTE</div>
+    </div>
+    <span class="fn-hdr-badge ${bc}">${btxt}</span>
+    <div class="fn-bar">
+      <div class="bar-s" style="flex:${sw}"></div>
+      <div class="bar-t" style="flex:${tw}"></div>
+      <div class="bar-o" style="flex:${ow}"></div>
+    </div>
+    <div class="fn-pct-row">
+      <span class="fn-pct s">${sw.toFixed(0)}%S</span>
+      <span class="fn-pct t">${tw.toFixed(0)}%T</span>
+      <span class="fn-pct o">${ow.toFixed(0)}%O</span>
+    </div>
+    <div class="fn-hdr-actions">
+      <button class="btn btn-ghost btn-xs" onclick="openFnModal('${fn.id}')">✏ Edit</button>
+      <button class="btn btn-danger btn-xs" onclick="delFn('${fn.id}')">🗑</button>
+    </div>`;
+  return el;
+}
+
+function makeBandLabel(band) {
+  const el = document.createElement('div');
+  el.className = `band-lbl ${band.cls}`;
+  el.innerHTML = `
+    <div class="band-lbl-text">${band.label}</div>
+    <div class="band-lbl-desc">${band.desc}</div>`;
+  return el;
+}
+
+function makeCell(fn, band, bandCls) {
+  const el = document.createElement('div');
+  el.className = `cbm-cell ${bandCls}`;
+  const comps = fn.comps[band] || [];
+  comps.forEach(c => el.appendChild(makeCard(fn.id, band, c)));
+
+  const addBtn = document.createElement('button');
+  addBtn.className = 'add-comp-btn';
+  addBtn.innerHTML = `<span>+</span> Add Component`;
+  addBtn.onclick = () => openCompModal(fn.id, band, null);
+  el.appendChild(addBtn);
+
+  return el;
+}
+
+function makeCard(fid, band, c) {
+  const show = ST.aiF === 'all' || ST.aiF === c.ai;
+  const el = document.createElement('div');
+  el.className = `comp ${c.ai}${show ? '' : ' dim'}`;
+  el.innerHTML = `
+    <div class="comp-top">
+      <div class="comp-indicator"></div>
+      <div class="comp-name">${escH(c.name)}</div>
+    </div>
+    <div class="comp-foot">
+      <div>
+        <div class="comp-pct">${c.pct}%</div>
+        <div class="comp-pct-lbl">of fn FTE</div>
+      </div>
+    </div>
+    <div class="comp-actions">
+      <button class="ca ca-e" title="Edit" onclick="openCompModal('${fid}','${band}','${c.id}')">✏</button>
+      <button class="ca ca-d" title="Delete" onclick="delComp('${fid}','${band}','${c.id}')">🗑</button>
+    </div>`;
+  el.addEventListener('mouseenter', e => showTT(e, c));
+  el.addEventListener('mousemove', moveTT);
+  el.addEventListener('mouseleave', hideTT);
+  return el;
+}
+
+// ════════════════════════════════════
+// STATUS BAR
+// ════════════════════════════════════
+function updateStatus() {
+  let totalFte=0, nc=0, nh=0, nm=0, nl=0;
+  ST.fns.forEach(f => {
+    totalFte += Number(f.fte)||0;
+    ['s','t','o'].forEach(b => (f.comps[b]||[]).forEach(c => {
+      nc++; if(c.ai==='h') nh++; else if(c.ai==='m') nm++; else nl++;
+    }));
+  });
+  document.getElementById('sb').innerHTML =
+    `<span class="sb-item"><strong>${ST.fns.length}</strong> Functions</span>` +
+    `<span class="sb-item"><strong>${fmt(totalFte)}</strong> Total FTE</span>` +
+    `<span class="sb-item"><strong>${nc}</strong> Components</span>` +
+    `<span class="sb-item h">● <strong>${nh}</strong> High AI</span>` +
+    `<span class="sb-item m">● <strong>${nm}</strong> Medium AI</span>` +
+    `<span class="sb-item" style="color:var(--c60)">● <strong>${nl}</strong> Low AI</span>`;
+}
+
+// ════════════════════════════════════
+// FILTERS
+// ════════════════════════════════════
+function setAIFilter(v) {
+  ST.aiF = v;
+  ['all','h','m','l'].forEach(x => {
+    const el = document.getElementById('f-'+x);
+    if (!el) return;
+    el.className = 'chip';
+    if (x === v) el.className += (v==='all' ? ' on-all' : ` on-${v}`);
+  });
+  render();
+}
+
+function setGrpFilter(v) {
+  ST.grpF = v;
+  ['all','CO','BF','GSS'].forEach(x => {
+    const el = document.getElementById('g-'+x);
+    if (!el) return;
+    el.className = 'chip' + (x === v ? ' on-grp' : '');
+  });
+  render();
+}
+
+// ════════════════════════════════════
+// COMPONENT MODAL
+// ════════════════════════════════════
+let _cm = {};
+
+function openCompModal(fid, band, cid) {
+  _cm = { fid, band, cid };
+  const fn = ST.fns.find(f => f.id === fid);
+  const comp = cid ? (fn.comps[band]||[]).find(c => c.id === cid) : null;
+  document.getElementById('cm-title').textContent = comp ? 'Edit Component' : 'Add Component';
+  document.getElementById('cm-fid').value  = fid;
+  document.getElementById('cm-band').value = band;
+  document.getElementById('cm-cid').value  = cid || '';
+  document.getElementById('cm-name').value = comp ? comp.name : '';
+  document.getElementById('cm-pct').value  = comp ? comp.pct  : '';
+  document.getElementById('cm-uc').value   = comp ? (comp.uc || '') : '';
+  selAI(comp ? comp.ai : 'h');
+  updPctHint();
+  document.getElementById('cm-val').style.display = 'none';
+  openModal('cm-overlay');
+  setTimeout(() => document.getElementById('cm-name').focus(), 50);
+}
+
+function updPctHint() {
+  const fid = document.getElementById('cm-fid').value;
+  const cid = document.getElementById('cm-cid').value;
+  if (!fid) return;
+  const fn = ST.fns.find(f => f.id === fid);
+  if (!fn) return;
+  const allC = ['s','t','o'].flatMap(b => fn.comps[b] || []);
+  const used = allC.filter(c => c.id !== cid).reduce((s, c) => s + c.pct, 0);
+  const rem  = 100 - used;
+  const cur  = parseInt(document.getElementById('cm-pct').value) || 0;
+  const after = used + cur;
+  const bar   = document.getElementById('pct-bar');
+  bar.style.width = Math.min(100, after) + '%';
+  bar.style.background = after > 100 ? 'var(--red60)' : after === 100 ? 'var(--green50)' : 'var(--blue50)';
+  document.getElementById('cm-hint').textContent =
+    `Allocated: ${used}%  ·  Remaining: ${rem}%  ·  Total after save: ${after}%`;
+}
+
+function selAI(v) {
+  ST.selAI = v;
+  ['h','m','l'].forEach(x => {
+    const el = document.getElementById('ao-'+x);
+    if (el) el.className = 'ai-opt' + (x === v ? ` sel-${x}` : '');
+  });
+}
+
+function saveComp() {
+  const name  = document.getElementById('cm-name').value.trim();
+  const pct   = parseInt(document.getElementById('cm-pct').value);
+  const uc    = document.getElementById('cm-uc').value.trim();
+  const { fid, band, cid } = _cm;
+  const vm    = document.getElementById('cm-val');
+
+  if (!name) { showVM(vm,'err','Component name is required.'); return; }
+  if (isNaN(pct) || pct < 1 || pct > 100) { showVM(vm,'err','FTE % must be between 1 and 100.'); return; }
+
+  const fn   = ST.fns.find(f => f.id === fid);
+  const allC = ['s','t','o'].flatMap(b => fn.comps[b] || []);
+  const used = allC.filter(c => c.id !== cid).reduce((s, c) => s + c.pct, 0);
+  if (used + pct > 100) {
+    showVM(vm,'err',`Total would be ${used+pct}% — exceeds 100%. Reduce this or other components first.`); return;
+  }
+
+  if (!fn.comps[band]) fn.comps[band] = [];
+  if (cid) {
+    const idx = fn.comps[band].findIndex(c => c.id === cid);
+    if (idx > -1) fn.comps[band][idx] = { id:cid, name, pct, ai:ST.selAI, uc };
+  } else {
+    fn.comps[band].push({ id:'c'+Date.now(), name, pct, ai:ST.selAI, uc });
+  }
+  closeModal('cm-overlay');
+  render();
+}
+
+function delComp(fid, band, cid) {
+  if (!confirm('Delete this component?')) return;
+  const fn = ST.fns.find(f => f.id === fid);
+  if (fn) fn.comps[band] = (fn.comps[band] || []).filter(c => c.id !== cid);
+  render();
+}
+
+// ════════════════════════════════════
+// FUNCTION MODAL
+// ════════════════════════════════════
+function syncO() {
+  const s = parseFloat(document.getElementById('fm-s').value) || 0;
+  const t = parseFloat(document.getElementById('fm-t').value) || 0;
+  document.getElementById('fm-o').value = Math.max(0, 100-s-t).toFixed(1);
+}
+
+function openFnModal(fid) {
+  const fn = fid ? ST.fns.find(f => f.id === fid) : null;
+  document.getElementById('fm-fid').value  = fid || '';
+  document.getElementById('fm-title').textContent = fn ? 'Edit Function' : 'Add Finance Function';
+  document.getElementById('fm-name').value = fn ? fn.name : '';
+  document.getElementById('fm-fte').value  = fn ? fn.fte  : '';
+  document.getElementById('fm-grp').value  = fn ? fn.grp  : 'CO';
+  document.getElementById('fm-s').value    = fn ? fn.s.toFixed(1) : '';
+  document.getElementById('fm-t').value    = fn ? fn.t.toFixed(1) : '';
+  document.getElementById('fm-o').value    = fn ? (fn.o||(100-fn.s-fn.t)).toFixed(1) : '';
+  document.getElementById('fm-val').style.display = 'none';
+  openModal('fm-overlay');
+  setTimeout(() => document.getElementById('fm-name').focus(), 50);
+}
+
+function saveFn() {
+  const name = document.getElementById('fm-name').value.trim();
+  const fte  = parseFloat(document.getElementById('fm-fte').value);
+  const grp  = document.getElementById('fm-grp').value;
+  const s    = parseFloat(document.getElementById('fm-s').value) || 0;
+  const t    = parseFloat(document.getElementById('fm-t').value) || 0;
+  const o    = Math.max(0, 100-s-t);
+  const fid  = document.getElementById('fm-fid').value;
+  const vm   = document.getElementById('fm-val');
+
+  if (!name) { showVM(vm,'err','Function name is required.'); return; }
+  if (isNaN(fte) || fte <= 0) { showVM(vm,'err','Valid FTE value is required.'); return; }
+  if (s + t > 100) { showVM(vm,'err','Strategic + Tactical cannot exceed 100%.'); return; }
+
+  if (fid) {
+    const fn = ST.fns.find(f => f.id === fid);
+    if (fn) Object.assign(fn, { name, fte, grp, s, t, o });
+  } else {
+    ST.fns.push({ id:'fn'+Date.now(), name, fte, grp, s, t, o, comps:{ s:[], t:[], o:[] } });
+  }
+  closeModal('fm-overlay');
+  render();
+}
+
+function delFn(fid) {
+  if (!confirm('Delete this function and all its components?')) return;
+  ST.fns = ST.fns.filter(f => f.id !== fid);
+  render();
+}
+
+// ════════════════════════════════════
+// MODAL HELPERS
+// ════════════════════════════════════
+function openModal(id)  { document.getElementById(id).classList.add('on'); }
+function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+
+function showVM(el, type, msg) {
+  el.className = `valmsg ${type}`;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+// Close on backdrop click
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('on'); });
+});
+
+// ════════════════════════════════════
+// EXPORT / IMPORT
+// ════════════════════════════════════
+function doExport() {
+  const blob = new Blob([JSON.stringify({ fns: ST.fns }, null, 2)], { type:'application/json' });
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(blob),
+    download: 'finance_cbm.json'
+  });
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+
+function doImport() {
+  document.getElementById('imp-file').click();
+}
+
+function handleImport(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (d.fns && Array.isArray(d.fns)) {
+        ST.fns = d.fns;
+        render();
+      } else {
+        alert('Invalid file — expected { fns: [...] }');
+      }
+    } catch(err) {
+      alert('Could not parse JSON: ' + err.message);
+    }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+}
+
+// ════════════════════════════════════
+// TOOLTIP
+// ════════════════════════════════════
+function showTT(e, c) {
+  const lbl = c.ai==='h' ? 'High AI Potential' : c.ai==='m' ? 'Medium AI Potential' : 'Low AI Potential';
+  const badgeCls = `tt-${c.ai}`;
+  const ttEl = document.getElementById('tt');
+  ttEl.className = `tt on ${c.ai}-border`;
+  ttEl.innerHTML =
+    `<div class="tt-title">${escH(c.name)}</div>` +
+    `<div class="tt-row"><span class="tt-k">FTE share</span><span class="tt-v">${c.pct}% of function</span></div>` +
+    `<div class="tt-desc">${escH(c.uc || 'No use case description added.')}</div>` +
+    `<div><span class="tt-badge ${badgeCls}">${lbl}</span></div>`;
+  moveTT(e);
+}
+
+function moveTT(e) {
+  const tt = document.getElementById('tt');
+  if (!tt.classList.contains('on')) return;
+  let x = e.clientX + 16, y = e.clientY + 16;
+  if (x + tt.offsetWidth  > window.innerWidth)  x = e.clientX - tt.offsetWidth  - 10;
+  if (y + tt.offsetHeight > window.innerHeight) y = e.clientY - tt.offsetHeight - 10;
+  tt.style.left = x + 'px';
+  tt.style.top  = y + 'px';
+}
+
+function hideTT() {
+  document.getElementById('tt').classList.remove('on');
+}
+
+// ════════════════════════════════════
+// UTILS
+// ════════════════════════════════════
+function fmt(v) {
+  const n = Number(v);
+  return isNaN(n) ? v : (n % 1 === 0 ? n.toLocaleString() : n.toFixed(1));
+}
+
+function escH(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+// ════════════════════════════════════
+// START
+// ════════════════════════════════════
+boot();
+</script>
+</body>
+</html>
